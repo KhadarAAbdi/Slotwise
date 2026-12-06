@@ -1,0 +1,5 @@
+# A namespace groups related objects and lets you delete everything with one command.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: slotwise

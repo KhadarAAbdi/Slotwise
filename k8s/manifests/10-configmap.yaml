@@ -1,0 +1,12 @@
+# Non-secret configuration. ASP.NET Core maps environment variables to configuration keys, and "__"
+# stands for ":", so ConnectionStrings__MongoDb becomes ConnectionStrings:MongoDb.
+# The Mongo connection string has no credentials, so it can live here. The SQL one cannot (see the Secret).
+# "mongo" is the DNS name the MongoDB Service will have once you add it in step 2.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: slotwise-api-config
+  namespace: slotwise
+data:
+  ConnectionStrings__MongoDb: "mongodb://mongo:27017/slotwise"
+  Serilog__MinimumLevel__Default: "Information"

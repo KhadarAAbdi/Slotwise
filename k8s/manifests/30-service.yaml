@@ -1,0 +1,17 @@
+# A Service gives pods one stable address and load-balances across whichever ones match the selector.
+# Pods come and go (and change IP); the Service name does not. Inside the cluster, other pods
+# reach this at http://slotwise-api.slotwise.svc.cluster.local (or just http://slotwise-api in the same namespace).
+# ClusterIP means it is only reachable from inside the cluster; use `kubectl port-forward` from your machine.
+apiVersion: v1
+kind: Service
+metadata:
+  name: slotwise-api
+  namespace: slotwise
+spec:
+  type: ClusterIP
+  selector:
+    app: slotwise-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
