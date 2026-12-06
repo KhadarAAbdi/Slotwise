@@ -8,6 +8,7 @@
 
 # Not needed to build or run the API
 Slotwise.Web/
+k8s/
 *.Tests/
 Dockerfile
 docker-compose.yml

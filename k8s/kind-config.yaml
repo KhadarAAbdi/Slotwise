@@ -1,0 +1,9 @@
+# Local cluster for learning: one control-plane node and two workers, so you can see pods
+# spread across nodes and watch what happens when you drain or delete one.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: slotwise
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker

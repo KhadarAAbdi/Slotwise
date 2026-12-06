@@ -1,0 +1,39 @@
+# A Deployment keeps N identical pods running and replaces them gradually when you change the template.
+# It owns a ReplicaSet, which owns the Pods: `kubectl get deploy,rs,pods -n slotwise` shows the chain.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slotwise-api
+  namespace: slotwise
+  labels:
+    app: slotwise-api
+spec:
+  replicas: 2
+  # The Deployment manages whichever pods carry these labels. Must match template.metadata.labels.
+  selector:
+    matchLabels:
+      app: slotwise-api
+  template:
+    metadata:
+      labels:
+        app: slotwise-api
+    spec:
+      containers:
+        - name: api
+          # Built locally and loaded into kind by scripts/up.ps1. IfNotPresent stops Kubernetes trying to pull
+          # an image that only exists on the cluster nodes.
+          image: slotwise-api:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          # Every key in the ConfigMap and the Secret becomes an environment variable.
+          envFrom:
+            - configMapRef:
+                name: slotwise-api-config
+            - secretRef:
+                name: slotwise-api-secret
+          # Step 2 exercises: add liveness/readiness probes against /health, and resource requests and limits.
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
